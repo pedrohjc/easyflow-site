@@ -36,7 +36,8 @@ $('#calc').addEventListener('input', conta); $('#calc').addEventListener('focuso
 function abre(d) { if (d.open) return; d.classList.remove('sai'); d.showModal(); if (d.id === 'pop' && matchMedia('(hover: hover)').matches) (d.querySelector('input:enabled') || d.querySelector('.foi'))?.focus({ preventScroll: true }); }
 function fechaPop(d) { if (!d.open || d.classList.contains('sai')) return; d.classList.add('sai'); setTimeout(() => { d.close(); d.classList.remove('sai'); }, 300); }
 for (const d of document.querySelectorAll('.pop')) { d.addEventListener('cancel', e => { e.preventDefault(); fechaPop(d); }); d.addEventListener('pointerdown', e => { if (e.target === d) fechaPop(d); }); d.querySelector('.fx').addEventListener('click', () => fechaPop(d)); }
-{ const m = vazoes[$('#vaz').value].m; $('#popS').innerHTML = `<g class="tz">${[`M${X(.24)} ${Y(4.42)}V${Y(3.42)}L${X(.72)} ${Y(2.9)}V${Y(.53)}`, linha(0), linha(-.075), `M0 ${Y(4)}H${X(0)}`, `M0 ${Y(.32)}H640`].map(d => `<path pathLength="1" d="${d}"/>`).join('')}<circle pathLength="1" cx="${X(0)}" cy="${Y(3.58)}" r="${.4 * E}"/></g><path class="mc" d="M${I.map(i => P(0, i)).join('L')}L${I.map(i => P(m[i] ** .8 * .95, i)).reverse().join('L')}Z"/>`; }
+// as gravuras do popup carregam depois da pagina, para nao atrasar a abertura
+{ const traz = () => { for (const g of document.querySelectorAll('#pop img[data-src]')) { g.src = g.dataset.src; g.removeAttribute('data-src'); } }; document.readyState === 'complete' ? setTimeout(traz, 1500) : addEventListener('load', () => setTimeout(traz, 1500)); for (const a of document.querySelectorAll('a[href="#contato"]')) for (const e of ['pointerenter', 'focus', 'click']) a.addEventListener(e, traz, { once: true }); }
 
 /* ---------- contato: o mesmo formulario no rodape e no popup, cai no CRM da plataforma ---------- */
 const F1 = $('#fale'), F2 = F1.cloneNode(true); F2.id = 'falePop'; $('#pop .cp').append(F2); for (const F of [F1, F2]) liga(F);
