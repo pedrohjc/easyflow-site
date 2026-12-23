@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>EasyFlow | Do desenho da peça ao mapa de desgaste</title>
+<meta name="description" content="Pré-análise de desgaste para calhas, válvulas e outras peças de mineração. Mande o desenho e receba o mapa de onde ela gasta.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..600&family=Host+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hero2.css">
+<link rel="stylesheet" href="secoes.css">
+<meta name="plataforma" content="">
+</head>
+<body>
+<main>
+<div class="folha" id="folha">
+  <header class="topo">
+    <a class="marca" href="#folha"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M4 6h10a12 12 0 0 1 12 12v8" fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"/><circle cx="8" cy="19" r="3.4" fill="#8f8378"/></svg>EasyFlow</a>
+    <a class="cel so" href="#como">Como funciona</a>
+    <a class="cel so" href="#duvidas">Dúvidas</a>
+    <a class="cel" data-entrar href="http://localhost:4400/">Entrar</a>
+    <a class="cel fg" href="#contato">Pedir análise<i>→</i></a>
+  </header>
+  <section class="mesa" id="mesa" aria-label="Uma calha de transferência que começa como desenho de traço e termina como ilustração com o mapa de desgaste">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <svg class="sobre" id="guias" aria-hidden="true"></svg><svg class="sobre" id="mapa" aria-hidden="true"></svg>
+    <div class="moldura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <i class="mira v" id="mv"></i><i class="mira h" id="mh"></i><span class="xy" id="xy" aria-hidden="true"></span>
+    <i class="reg" id="r1"><b id="pc"></b></i><i class="reg" id="r2"></i>
+    <div id="pts"></div>
+    <div class="ficha" id="ficha" role="status" hidden></div>
+    <p class="ex">Peça e dados de exemplo</p><button class="rep" type="button" id="repete">Ver de novo</button>
+  </section>
+  <section class="pe">
+    <h1><span>Do desenho da peça</span> <span>ao mapa de desgaste</span></h1>
+    <div class="lado"><p>Mande o desenho da calha, da válvula ou de outra peça de mineração. A gente simula o minério passando e mostra onde ela gasta antes que ela fure.</p><a class="fg" href="#contato">Pedir análise<i>→</i></a>
+      <div class="fita"><div id="fita"></div></div></div>
+    <div class="carga" id="carga" aria-hidden="true"><strong>Lendo<br>o desenho<br>da sua peça</strong><dl><dt>Peça</dt><dd>Chute de transferência</dd><dt>Vazão</dt><dd>4.000 t/h</dd><dt>Correia</dt><dd>4 m/s</dd><dt>Bloco</dt><dd>125 mm</dd></dl><ol id="etapas"><li>Abrir o desenho</li><li>Reconhecer as chapas</li><li>Conferir as medidas</li><li>Montar a peça</li><li>Simular o minério</li><li>Marcar o desgaste</li></ol></div>
+  </section>
+</div>
+
+<section class="sec prob" id="problema">
+  <div class="preso">
+    <div class="txt"><h2>A chapa fura onde ninguém estava olhando</h2>
+      <p class="revela"><span>Quando uma calha fura, a correia para e a produção espera.</span> <span>Reforçar tudo custa caro.</span> <span>Reforçar o lugar errado não resolve.</span> <span>A EasyFlow mostra antes quais pontos devem gastar mais, para você começar pelo lugar certo.</span></p></div>
+    <figure><img src="img/calha-traco.webp" width="1500" height="1700" alt="" loading="lazy"><img id="tinta" src="img/calha-nanquim.webp" width="1500" height="1700" alt="Calha aberta mostrando duas manchas de desgaste: uma no alto da curva, onde o minério bate, e outra na saída" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sec" id="como">
+  <h2>Quatro passos, sem instalar nada</h2>
+  <ol class="passos">
+    <li><img src="img/passo-desenho.webp" width="1200" height="900" alt="" loading="lazy"><div><b>1</b><h3>Mande o desenho</h3><p>PDF, DWG, STEP, STL ou uma foto do desenho com as medidas.</p></div></li>
+    <li><img src="img/passo-minerio.webp" width="1200" height="900" alt="" loading="lazy"><div><b>2</b><h3>Conte como ela trabalha</h3><p>Vazão, velocidade da correia, tamanho do bloco e tipo de material.</p></div></li>
+    <li><div class="v3" role="img" aria-label="Calha em 3D, girando, com o minério passando por dentro e as manchas de desgaste"><i class="giro" data-img="img/giro-simula.webp"></i><svg class="orb" viewBox="0 0 300 70"><path d="M40 22C-20 44 60 66 150 66S320 44 260 22"/><path d="M252 30l8-9 10 6"/></svg><svg class="eixo" viewBox="0 0 60 60"><path d="M22 40V8M22 40l28 9M22 40L6 52"/><text x="27" y="15">Z</text><text x="49" y="42">X</text><text x="8" y="44">Y</text></svg><span>Modelo 3D</span></div><div><b>3</b><h3>A gente simula em 3D</h3><p>A sua peça vira um modelo 3D. O minério passa por ela, e cada batida e raspada entra na conta.</p></div></li>
+    <li><div class="v3 ent" role="img" aria-label="Resultado: a peça em 3D com o mapa de desgaste e, embaixo, o relatório que vem junto"><i class="giro" data-img="img/giro-mapa.webp"></i><svg class="eixo" viewBox="0 0 60 60"><path d="M22 40V8M22 40l28 9M22 40L6 52"/><text x="27" y="15">Z</text><text x="49" y="42">X</text><text x="8" y="44">Y</text></svg><span>Resultado em 3D</span><div class="docs"><div class="fl f2"><b>Medidas</b><svg viewBox="0 0 90 90"><path d="M20 8C56 8 66 26 66 46V58C66 74 52 80 34 80M20 8V30L36 46V80"/><path class="c" d="M78 8V80M74 8h8M74 80h8"/></svg></div><div class="fl f1"><b>Relatório de desgaste</b><strong>58%</strong><small>na colher</small><ul><li><span>Colher</span><i style="--v:58"></i></li><li><span>Capô</span><i style="--v:37"></i></li><li><span>Parede</span><i style="--v:5"></i></li></ul></div><em>PDF</em></div></div><div><b>4</b><h3>Abra o resultado</h3><p>A peça em 3D para girar no navegador e o relatório completo, com medidas, comparações e o que reforçar.</p></div></li>
+  </ol>
+</section>
+
+<section class="sec teste" id="teste-vazao">
+  <div class="cab"><h2>Aumente a vazão e veja onde gasta mais</h2><p>Esta é a nossa calha de exemplo, em um cálculo simplificado. No seu pedido, a conta usa a sua peça e o seu minério.</p></div>
+  <div class="painel">
+    <svg id="corte" viewBox="0 0 640 620" role="img" aria-label="Corte da calha com uma faixa laranja que fica mais larga onde o desgaste é maior"></svg>
+    <div class="leitura">
+      <label for="vaz">Vazão</label><output id="vazN" for="vaz">4.000 t/h</output>
+      <input id="vaz" type="range" min="0" max="6" step="1" value="2">
+      <div class="regua" aria-hidden="true"><span>2.000</span><span>8.000 t/h</span></div>
+      <dl><div class="ind"><dt>Índice de desgaste</dt><dd id="ind">100</dd><dd class="nt">100 é a peça trabalhando com 4.000 t/h</dd></div><div><dt>Ponto crítico</dt><dd id="crit"></dd></div></dl>
+      <div class="barras" id="barras"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec duas" id="recebe">
+  <div class="lat"><h2>O que você recebe</h2><img src="img/detalhe-capo.webp" width="1200" height="1000" alt="Detalhe do alto da calha, com o minério batendo na curva e a mancha de desgaste em laranja" loading="lazy"></div>
+  <ul class="linhas">
+    <li><h3>Mapa 3D da peça</h3><p>Abre no navegador, no computador ou no celular. Dá para girar e aproximar.</p></li>
+    <li><h3>Ponto crítico</h3><p>O lugar que mais gasta e quanto do desgaste cai em cada parte.</p></li>
+    <li><h3>O que reforçar primeiro</h3><p>Recomendações em ordem, escritas para quem cuida da peça.</p></li>
+    <li><h3>Condições comparadas</h3><p>O que muda no desgaste com outra vazão ou outra abertura.</p></li>
+    <li><h3>Relatório em PDF</h3><p>Uma página para imprimir ou mandar para a equipe.</p></li>
+    <li><h3>Conversa direto com a gente</h3><p>Dúvidas e novos arquivos ficam junto do seu pedido.</p></li>
+  </ul>
+</section>
+
+<section class="sec duas conta" id="conta">
+  <div class="lat"><h2>Quanto custa parar a sua linha?</h2><p>Estes valores são só um exemplo. Troque pelos seus. A gente não promete uma porcentagem de economia, porque ela depende da sua peça.</p></div>
+  <div class="calc">
+    <form id="calc" onsubmit="return false">
+      <label>Horas paradas em cada troca<input name="h" inputmode="decimal" value="8" maxlength="6"></label>
+      <label>Custo de uma hora parada, em reais<input name="c" inputmode="numeric" value="20.000" maxlength="13"></label>
+      <label>Chapas e mão de obra por troca, em reais<input name="m" inputmode="numeric" value="40.000" maxlength="13"></label>
+      <label>Trocas por ano<input name="n" inputmode="decimal" value="4" maxlength="5"></label>
+    </form>
+    <div class="soma" aria-live="polite"><p>Cada troca custa</p><b id="cada"></b><p>Em um ano</p><b id="ano"></b><p class="fr" id="frase"></p></div>
+  </div>
+</section>
+
+<section class="sec" id="dem">
+  <h2>Vem antes do estudo completo</h2>
+  <div class="rola"><table><thead><tr><td></td><th scope="col">Pré-análise EasyFlow</th><th scope="col">Estudo DEM completo</th></tr></thead><tbody>
+    <tr><th scope="row">Para que serve</th><td>Achar os pontos que mais gastam e comparar opções</td><td>Estudar o projeto em detalhe</td></tr>
+    <tr><th scope="row">Quando usar</th><td>No começo, com o desenho ainda mudando</td><td>Quando a decisão pede mais precisão</td></tr>
+    <tr><th scope="row">O que mostra</th><td>Mapa e índice relativo de desgaste</td><td>Fluxo, forças e desgaste, com o material calibrado em ensaio</td></tr>
+    <tr><th scope="row">Vale como laudo?</th><td>Não. É um documento de análise</td><td>Só com um engenheiro responsável</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec duas" id="duvidas">
+  <div class="lat"><h2>Dúvidas</h2></div>
+  <div class="faq">
+    <details open><summary>Preciso ter a peça em 3D?</summary><p>Não. Um PDF com as medidas serve, e a gente monta a peça a partir dele. Se você tiver STEP ou STL, melhor ainda.</p></details>
+    <details><summary>Serve para quais peças?</summary><p>Calhas, chutes, válvulas e outras peças por onde passa minério. Se a sua for diferente, mande mesmo assim que a gente avalia.</p></details>
+    <details><summary>O resultado diz em quantos dias a peça vai furar?</summary><p>Ainda não. Ele mostra onde gasta mais e o que muda entre uma condição e outra. Para falar em prazo, é preciso comparar com medições de espessura da sua peça.</p></details>
+    <details><summary>Isso é um laudo?</summary><p>Não. É um documento de análise para ajudar a decidir. Se você precisar de laudo assinado por engenheiro, avise no pedido.</p></details>
+    <details><summary>Quem vê o meu desenho?</summary><p>Só a sua empresa e a nossa equipe, com acesso por senha. A gente não usa a sua peça como exemplo.</p></details>
+    <details><summary>Quanto custa?</summary><p>Depende da peça e de quantas condições você quer comparar. A gente responde com o valor antes de começar.</p></details>
+  </div>
+</section>
+
+<div class="sec torre"><img src="img/torre.webp" width="2400" height="1000" alt="" loading="lazy"></div>
+
+<section class="sec contato" id="contato">
+  <div class="lat"><h2>Conte sobre a sua peça</h2><p>A gente lê, tira as dúvidas e responde com o próximo passo. O desenho você manda depois, em uma área só sua.</p></div>
+  <form id="fale" method="post" novalidate>
+    <label>Seu nome<input name="nome" autocomplete="name" maxlength="100" required></label>
+    <label>Empresa<input name="empresa" autocomplete="organization" maxlength="120" required></label>
+    <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+    <label>Telefone, se quiser<input name="telefone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <label class="tudo">Qual é a peça e o que acontece com ela?<textarea name="mensagem" maxlength="1000" rows="4" required></textarea></label>
+    <label class="mel" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
+    <p class="aviso" id="aviso" role="alert"></p>
+    <button type="submit" disabled>Pedir análise</button><small>Usamos estes dados só para responder você.</small>
+  </form>
+</section>
+</main>
+<footer class="sec rod"><a class="marca" href="#folha"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M4 6h10a12 12 0 0 1 12 12v8" fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"/><circle cx="8" cy="19" r="3.4" fill="#b5aa9f"/></svg>EasyFlow</a><p>Pré-análise de desgaste para peças de mineração. Documento de análise, não é laudo.</p><nav aria-label="Rodapé"><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a data-entrar href="http://localhost:4400/">Entrar</a></nav></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script type="module" src="hero2.js"></script>
+<script type="module" src="secoes.js"></script>
+</body>
+</html>
