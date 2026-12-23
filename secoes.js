@@ -1,10 +1,10 @@
 // Secoes do site: revelacao na rolagem, vazao interativa, conta da parada e contato.
 import { perfil, regioes, vazoes } from './vazoes.js';
 const $ = s => document.querySelector(s), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches && location.hash !== '#teste', num = n => Math.round(n).toLocaleString('pt-BR');
-/* ---------- onde esta a plataforma: neste PC, no endereco fixo da meta ou no link da demonstracao (plataforma.json) ---------- */
+/* ---------- onde esta a plataforma: neste PC ou no endereco da meta. Se nao responder, o site avisa ---------- */
 async function descobre() {
-  const fixo = document.querySelector('meta[name=plataforma]').content; if (fixo) return fixo; if (['localhost', '127.0.0.1'].includes(location.hostname)) return `${location.protocol}//${location.hostname}:4400`;
-  try { const { url } = await (await fetch('plataforma.json', { cache: 'no-store' })).json(); if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) return ''; const r = await fetch(url + '/api/contato', { credentials: 'omit', signal: AbortSignal.timeout(8000) }); return r.ok ? url : ''; } catch { return ''; }
+  if (['localhost', '127.0.0.1'].includes(location.hostname)) return `${location.protocol}//${location.hostname}:4400`;
+  const url = document.querySelector('meta[name=plataforma]').content; if (!url) return ''; try { return (await fetch(url + '/api/contato', { credentials: 'omit', signal: AbortSignal.timeout(15000) })).ok ? url : ''; } catch { return ''; }
 }
 const plataforma = descobre();
 for (const a of document.querySelectorAll('[data-entrar]')) { a.removeAttribute('href'); a.setAttribute('role', 'button'); a.tabIndex = 0; plataforma.then(u => { if (u) { a.href = u + '/'; a.removeAttribute('role'); a.removeAttribute('tabindex'); } }); const vai = async e => { if (a.href) return; e.preventDefault(); const u = await plataforma; if (u) location.href = u + '/'; else abre($('#fora')); }; a.addEventListener('click', vai); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') vai(e); }); }
