@@ -1,8 +1,13 @@
 // Secoes do site: revelacao na rolagem, vazao interativa, conta da parada e contato.
 import { perfil, regioes, vazoes } from './vazoes.js';
-const $ = s => document.querySelector(s), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches && location.hash !== '#teste', num = n => Math.round(n).toLocaleString('pt-BR'), base = () => document.querySelector('meta[name=plataforma]').content || (['localhost', '127.0.0.1'].includes(location.hostname) ? `${location.protocol}//${location.hostname}:4400` : '');
-// sem plataforma no ar (previa na internet), some o Entrar e o formulario avisa
-for (const a of document.querySelectorAll('[data-entrar]')) base() ? a.href = base() + '/' : a.remove();
+const $ = s => document.querySelector(s), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches && location.hash !== '#teste', num = n => Math.round(n).toLocaleString('pt-BR');
+/* ---------- onde esta a plataforma: neste PC, no endereco fixo da meta ou no link da demonstracao (plataforma.json) ---------- */
+async function descobre() {
+  const fixo = document.querySelector('meta[name=plataforma]').content; if (fixo) return fixo; if (['localhost', '127.0.0.1'].includes(location.hostname)) return `${location.protocol}//${location.hostname}:4400`;
+  try { const { url } = await (await fetch('plataforma.json', { cache: 'no-store' })).json(); if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) return ''; const r = await fetch(url + '/api/contato', { credentials: 'omit', signal: AbortSignal.timeout(8000) }); return r.ok ? url : ''; } catch { return ''; }
+}
+const plataforma = descobre();
+for (const a of document.querySelectorAll('[data-entrar]')) { a.removeAttribute('href'); a.setAttribute('role', 'button'); a.tabIndex = 0; plataforma.then(u => { if (u) { a.href = u + '/'; a.removeAttribute('role'); a.removeAttribute('tabindex'); } }); const vai = async e => { if (a.href) return; e.preventDefault(); const u = await plataforma; if (u) location.href = u + '/'; else abre($('#fora')); }; a.addEventListener('click', vai); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') vai(e); }); }
 
 /* ---------- traco vira nanquim com a rolagem, borda rasgada ---------- */
 const prob = $('#problema'), tinta = $('#tinta'), frases = [...document.querySelectorAll('.revela span')], dente = Array.from({ length: 45 }, (_, i) => Math.sin(i * 12.9) * 1.1 + Math.sin(i * 5.3) * 1.6); let visto = -1;
@@ -27,10 +32,22 @@ const le = i => { const n = Number(i.value.trim().replace(/\./g, '').replace(','
 function conta() { const f = $('#calc').elements, [h, c, m, n] = ['h', 'c', 'm', 'n'].map(k => le(f[k])), cada = h * c + m, ok = Number.isFinite(cada) && Number.isFinite(n); $('#cada').textContent = Number.isFinite(cada) ? reais(cada) : 'R$ ...'; $('#ano').textContent = ok ? reais(cada * n) : 'R$ ...'; $('#frase').textContent = !ok ? 'Preencha os quatro campos só com números.' : n >= 1 ? `Com uma troca a menos por ano, ${reais(cada)} ficam na operação.` : 'Com menos de uma troca por ano, compare com o custo de uma troca só.'; }
 $('#calc').addEventListener('input', conta); $('#calc').addEventListener('focusout', e => { const n = le(e.target); if (Number.isFinite(n)) e.target.value = n.toLocaleString('pt-BR'); }); conta();
 
-/* ---------- contato: cai no CRM da plataforma ---------- */
-const F = $('#fale'), av = $('#aviso'); if (base()) F.querySelector('button').disabled = false; else { for (const x of F.elements) x.disabled = true; F.querySelector('small').textContent = 'Esta é uma prévia do site. O formulário ainda não está ligado.'; } F.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); av.textContent = ''; });
-F.addEventListener('submit', async e => {
-  e.preventDefault(); const ruim = [...F.elements].filter(x => x.name && x.name !== 'site' && (!x.checkValidity() || (x.required && !x.value.trim()))); for (const x of ruim) x.setAttribute('aria-invalid', 'true'); if (ruim.length) { av.textContent = ruim[0].name === 'email' && ruim[0].value.trim() ? 'Confira o e-mail.' : 'Preencha os campos marcados.'; ruim[0].focus(); return; }
-  const b = F.querySelector('button'); b.disabled = true; b.textContent = 'Enviando'; try { const r = await fetch(base() + '/api/contato', { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(F))) }), j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.erro || 'Não deu para enviar agora. Tente de novo.'), { nosso: true }); F.innerHTML = '<div class="foi" tabindex="-1"><h3>Recebemos o seu pedido</h3><p>A gente vai ler e responder no endereço que você deixou.</p></div>'; F.firstChild.focus({ preventScroll: true }); }
-  catch (x) { av.textContent = x.nosso ? x.message : 'Não deu para enviar agora. O que você escreveu continua aqui: tente de novo em alguns minutos.'; b.disabled = false; b.textContent = 'Pedir análise'; }
-});
+/* ---------- popup: a linha laranja cruza a tela e abre a folha, como no hero ---------- */
+function abre(d) { if (d.open) return; d.classList.remove('sai'); d.showModal(); if (d.id === 'pop' && matchMedia('(hover: hover)').matches) (d.querySelector('input:enabled') || d.querySelector('.foi'))?.focus({ preventScroll: true }); }
+function fechaPop(d) { if (!d.open || d.classList.contains('sai')) return; d.classList.add('sai'); setTimeout(() => { d.close(); d.classList.remove('sai'); }, 300); }
+for (const d of document.querySelectorAll('.pop')) { d.addEventListener('cancel', e => { e.preventDefault(); fechaPop(d); }); d.addEventListener('pointerdown', e => { if (e.target === d) fechaPop(d); }); d.querySelector('.fx').addEventListener('click', () => fechaPop(d)); }
+{ const m = vazoes[$('#vaz').value].m; $('#popS').innerHTML = `<g class="tz">${[`M${X(.24)} ${Y(4.42)}V${Y(3.42)}L${X(.72)} ${Y(2.9)}V${Y(.53)}`, linha(0), linha(-.075), `M0 ${Y(4)}H${X(0)}`, `M0 ${Y(.32)}H640`].map(d => `<path pathLength="1" d="${d}"/>`).join('')}<circle pathLength="1" cx="${X(0)}" cy="${Y(3.58)}" r="${.4 * E}"/></g><path class="mc" d="M${I.map(i => P(0, i)).join('L')}L${I.map(i => P(m[i] ** .8 * .95, i)).reverse().join('L')}Z"/>`; }
+
+/* ---------- contato: o mesmo formulario no rodape e no popup, cai no CRM da plataforma ---------- */
+const F1 = $('#fale'), F2 = F1.cloneNode(true); F2.id = 'falePop'; $('#pop .cp').append(F2); for (const F of [F1, F2]) liga(F);
+for (const a of document.querySelectorAll('a[href="#contato"]')) { a.setAttribute('aria-haspopup', 'dialog'); a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); abre($('#pop')); }); }
+function liga(F) {
+  const av = F.querySelector('.aviso'), b = F.querySelector('button'); let base = '';
+  plataforma.then(u => { base = u; if (u) b.disabled = false; else { for (const x of F.elements) x.disabled = true; F.querySelector('small').textContent = 'O envio está desligado agora. Tente de novo mais tarde.'; } });
+  F.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); av.textContent = ''; });
+  F.addEventListener('submit', async e => {
+    e.preventDefault(); if (b.disabled) return; const ruim = [...F.elements].filter(x => x.name && x.name !== 'site' && (!x.checkValidity() || (x.required && !x.value.trim()))); for (const x of ruim) x.setAttribute('aria-invalid', 'true'); if (ruim.length) { av.textContent = ruim[0].name === 'email' && ruim[0].value.trim() ? 'Confira o e-mail.' : 'Preencha os campos marcados.'; ruim[0].focus(); return; }
+    b.disabled = true; b.textContent = 'Enviando'; try { const r = await fetch(base + '/api/contato', { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(F))) }), j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.erro || 'Não deu para enviar agora. Tente de novo.'), { nosso: true }); F.innerHTML = '<div class="foi" tabindex="-1"><h3>Recebemos o seu pedido</h3><p>A gente vai ler e responder no endereço que você deixou.</p></div>'; F.firstChild.focus({ preventScroll: true }); }
+    catch (x) { av.textContent = x.nosso ? x.message : 'Não deu para enviar agora. O que você escreveu continua aqui: tente de novo em alguns minutos.'; b.disabled = false; b.textContent = 'Pedir análise'; }
+  });
+}

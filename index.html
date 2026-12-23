@@ -21,7 +21,7 @@
     <a class="marca" href="#folha"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M4 6h10a12 12 0 0 1 12 12v8" fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"/><circle cx="8" cy="19" r="3.4" fill="#8f8378"/></svg>EasyFlow</a>
     <a class="cel so" href="#como">Como funciona</a>
     <a class="cel so" href="#duvidas">Dúvidas</a>
-    <a class="cel" data-entrar href="http://localhost:4400/">Entrar</a>
+    <a class="cel" data-entrar href="http://localhost:4400/">Login</a>
     <a class="cel fg" href="#contato">Pedir análise<i>→</i></a>
   </header>
   <section class="mesa" id="mesa" aria-label="Uma calha de transferência que começa como desenho de traço e termina como ilustração com o mapa de desgaste">
@@ -132,12 +132,20 @@
     <label>Telefone, se quiser<input name="telefone" type="tel" autocomplete="tel" maxlength="40"></label>
     <label class="tudo">Qual é a peça e o que acontece com ela?<textarea name="mensagem" maxlength="1000" rows="4" required></textarea></label>
     <label class="mel" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
-    <p class="aviso" id="aviso" role="alert"></p>
+    <p class="aviso" role="alert"></p>
     <button type="submit" disabled>Pedir análise</button><small>Usamos estes dados só para responder você.</small>
   </form>
 </section>
 </main>
-<footer class="sec rod"><a class="marca" href="#folha"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M4 6h10a12 12 0 0 1 12 12v8" fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"/><circle cx="8" cy="19" r="3.4" fill="#b5aa9f"/></svg>EasyFlow</a><p>Pré-análise de desgaste para peças de mineração. Documento de análise, não é laudo.</p><nav aria-label="Rodapé"><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a data-entrar href="http://localhost:4400/">Entrar</a></nav></footer>
+<footer class="sec rod"><a class="marca" href="#folha"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M4 6h10a12 12 0 0 1 12 12v8" fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"/><circle cx="8" cy="19" r="3.4" fill="#b5aa9f"/></svg>EasyFlow</a><p>Pré-análise de desgaste para peças de mineração. Documento de análise, não é laudo.</p><nav aria-label="Rodapé"><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a data-entrar href="http://localhost:4400/">Login</a></nav></footer>
+<dialog class="pop" id="pop" aria-labelledby="popT"><i class="ln"></i><i class="ln"></i><div class="fl2">
+  <header><span>Pedir análise</span><button type="button" class="fx" aria-label="Fechar"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></header>
+  <div class="cp"><div class="es"><h2 id="popT">Conte sobre a sua peça</h2><svg id="popS" viewBox="60 0 480 620" aria-hidden="true"></svg></div></div>
+</div></dialog>
+<dialog class="pop curto" id="fora" aria-labelledby="foraT"><i class="ln"></i><i class="ln"></i><div class="fl2">
+  <header><span>Login</span><button type="button" class="fx" aria-label="Fechar"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></header>
+  <div class="av"><h3 id="foraT">A área de clientes está fora do ar agora</h3><p>Tente de novo mais tarde.</p></div>
+</div></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script type="module" src="hero2.js"></script>
 <script type="module" src="secoes.js"></script>

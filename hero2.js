@@ -1,7 +1,7 @@
 // Hero 2: o traco se desenha, a linha laranja abre do meio e revela a ilustracao. Depois, o mapa de desgaste e os pontos.
 import { criarCena, REG, perfilEm, mediaEm, NP, COMP } from './peca2.js';
 import { casos } from './dados.js';
-const $ = s => document.querySelector(s), folha = $('#folha'), mesa = $('#mesa'), [A, B] = casos, N = n => Math.round(n).toLocaleString('pt-BR'), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches && location.hash !== '#teste', toque = matchMedia('(hover: none)').matches;
+const $ = s => document.querySelector(s), folha = $('#folha'), mesa = $('#mesa'), [A, B] = casos, N = n => Math.round(n).toLocaleString('pt-BR'), toque = matchMedia('(hover: none)').matches;
 const pc = n => A.partes.find(p => p[0] === n)[1] + '%', em = (s, z = .5) => { const p = perfilEm(s); return [p.x - p.nx * .04, p.y - p.ny * .04, z]; }, pico = (a, b) => { let m = 0, k = a; for (let i = Math.ceil(a / COMP * NP); i <= b / COMP * NP; i++) if (mediaEm(i) > m) { m = mediaEm(i); k = i / NP * COMP; } return k; };
 const PONTOS = [
   { p: [-.72, 4.12, .5], c: 'Entrada do minério', n: N(A.q) + ' t/h', x: `A conta usa os dados da sua operação. Com ${N(B.q)} t/h, o índice de desgaste sobe ${B.indice - A.indice}%.` },
@@ -38,7 +38,7 @@ mesa.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !me
 $('#repete').addEventListener('click', () => monta());
 
 (async () => {
-  if (!calmo) folha.classList.add('abrindo');
+  folha.classList.add('abrindo');   // a abertura e curta e toca uma vez: vale tambem com as animacoes do sistema desligadas
   try { if (!window.THREE) await new Promise((ok, no) => { const v = () => window.THREE ? ok() : no(new Error('three.js não carregou')); document.readyState === 'complete' ? v() : addEventListener('load', v); }); c = criarCena($('#cv'), '#f6f2ea'); } catch (x) { console.warn('Hero sem desenho:', x.message); folha.classList.remove('abrindo'); return; }
-  new IntersectionObserver(e => { vista = e.at(-1).isIntersecting; }, { threshold: .05 }).observe(mesa); if (calmo) { $('#repete').textContent = 'Ver a montagem'; Object.assign(c.e, { traco: 1, ink: 9999 }); c.quadro(); fim(); } else { await document.fonts?.ready; monta(); } requestAnimationFrame(t => { ult = t; tique(t); });
+  new IntersectionObserver(e => { vista = e.at(-1).isIntersecting; }, { threshold: .05 }).observe(mesa); await document.fonts?.ready; monta(); requestAnimationFrame(t => { ult = t; tique(t); });
 })();
