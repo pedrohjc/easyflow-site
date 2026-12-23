@@ -24,9 +24,10 @@ function guias(esq) { const l = esq ? 'e' : 'd'; if (l === lado) return; lado = 
 const r1 = $('#r1'), r2 = $('#r2'), regua = (k, y, o = 1) => { r1.style.transform = `translateY(${-y}px) scaleX(${k})`; r2.style.transform = `translateY(${y}px) scaleX(${y ? k : 0})`; r1.style.opacity = r2.style.opacity = o; $('#pc').style.transform = `scaleX(${1 / Math.max(.001, k)})`; $('#pc').style.visibility = y ? 'hidden' : ''; };
 const fim = () => { Object.assign(c.e, { traco: 1, ink: 9999 }); regua(0, 0, 0); cresce = 1; folha.classList.remove('abrindo'); mesa.classList.add('pronta'); if (c.largo) mapa(); };
 async function monta() {
-  const eu = ++vez, L = [...$('#etapas').children]; fecha(); fila = []; mesa.classList.remove('pronta', 'com-mira'); folha.classList.add('abrindo'); Object.assign(c.e, { traco: 0, ink: 0 }); cresce = 0; $('#mapa').innerHTML = ''; regua(0, 0); L.forEach((l, i) => { l.className = ''; l.dataset.n || (l.dataset.n = l.textContent, l.textContent = `00${i + 1} ${l.textContent}`); });
-  await anda(2900, k => { const t = 1 - (1 - k) ** 1.5; c.e.traco = t; regua(t, 0); $('#pc').textContent = Math.round(t * 99) + '%'; L.forEach((l, i) => l.classList.toggle('ok', t > i / L.length + .02)); }); if (eu !== vez) return; await anda(380); if (eu !== vez) return;
-  await anda(1150, k => { const y = suave(k) * (c.alto / 2 + 40); c.e.ink = y; regua(1, y); }); if (eu !== vez) return; c.e.ink = 9999; regua(0, 0, 0); folha.classList.remove('abrindo'); await anda(700); if (eu !== vez) return; await anda(900, k => { cresce = suave(k); mapa(); }); if (eu === vez) fim();
+  const eu = ++vez; fecha(); fila = []; mesa.classList.remove('pronta', 'com-mira'); folha.classList.add('abrindo'); Object.assign(c.e, { traco: 0, ink: 0 }); cresce = 0; $('#mapa').innerHTML = ''; regua(0, 0);
+  await anda(2900, k => { const t = 1 - (1 - k) ** 1.5; c.e.traco = t; regua(t, 0); $('#pc').textContent = Math.round(t * 99) + '%'; }); if (eu !== vez) return; await anda(380); if (eu !== vez) return;
+  folha.classList.remove('abrindo');   // menu, titulo e texto entram junto com o desenho abrindo
+  await anda(1150, k => { const y = suave(k) * (c.alto / 2 + 40); c.e.ink = y; regua(1, y); }); if (eu !== vez) return; c.e.ink = 9999; regua(0, 0, 0); await anda(300); if (eu !== vez) return; await anda(900, k => { cresce = suave(k); mapa(); }); if (eu === vez) fim();
 }
 
 /* ---------- pontos ---------- */
